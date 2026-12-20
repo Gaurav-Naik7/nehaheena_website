@@ -1,0 +1,26 @@
+# Runs the website tests on GitHub for every push and pull request.
+# To block merging when tests fail, add a branch protection rule on GitHub
+# that requires the "tests" check (see README.md → "Automatic tests").
+name: Website tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  tests:
+    name: tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run tests
+        run: python -m unittest discover -s tests -v

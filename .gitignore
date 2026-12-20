@@ -1,0 +1,35 @@
+# --- Operating system files ---
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+._*
+
+# --- Editors ---
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.swp
+*~
+
+# --- Temporary & test files ---
+*.tmp
+*.bak
+*.log
+_*.html
+
+# --- Original, full-size photos (only the resized copies in images/ go on the site) ---
+photos-original/
+photos-new/
+*.psd
+*.cr2
+*.nef
+*.heic
+
+# --- Local tools & secrets ---
+node_modules/
+.env
+.env.*
+.claude/settings.local.json
