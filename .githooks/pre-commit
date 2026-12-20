@@ -1,0 +1,20 @@
+#!/bin/sh
+# Runs the website tests before every commit.
+# If any test fails, the commit is stopped so broken changes never get committed.
+#
+# One-time setup after cloning:   git config core.hooksPath .githooks
+# To skip in an emergency:        git commit --no-verify
+
+if command -v python >/dev/null 2>&1; then
+  PY=python
+else
+  PY=python3
+fi
+
+echo "Running website tests..."
+if ! $PY -m unittest discover -s tests; then
+  echo ""
+  echo "Tests failed - commit stopped. Fix the problems above and commit again."
+  exit 1
+fi
+echo "All tests passed."

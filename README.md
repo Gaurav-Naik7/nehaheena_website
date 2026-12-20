@@ -56,3 +56,11 @@ To **block merging until tests pass** (one-time setup on github.com):
 3. Turn on **Require status checks to pass**, and add the check named **tests**
    (it appears in the list after the workflow has run once).
 4. Save. From then on, changes go through a pull request and can only be merged when the tests are green.
+
+### Before every commit (on your computer)
+`.githooks/pre-commit` runs the tests whenever you commit, and stops the commit if any fail.
+It is switched on per computer with one command (already done on this one; repeat after a fresh clone):
+
+    git config core.hooksPath .githooks
+
+Emergency skip (not recommended): `git commit --no-verify`. GitHub will still run the tests.
